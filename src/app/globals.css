@@ -10,21 +10,84 @@
 
 body {
   color: rgb(var(--foreground-rgb));
-  background-color: #02030a;
-  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #09090b;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   position: relative;
   overflow-x: hidden;
-  background-image:
-    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(99, 102, 241, 0.18), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 85% 30%, rgba(168, 85, 247, 0.16), transparent 65%),
-    radial-gradient(ellipse 90% 70% at 50% 100%, rgba(14, 165, 233, 0.14), transparent 70%);
-  background-attachment: scroll;
 }
 
 html {
-  background-color: #02030a;
+  background-color: #09090b;
+  color-scheme: dark;
+}
+
+::selection {
+  background: rgba(52, 211, 153, 0.3);
+}
+
+/* Soft aurora glow behind the hero */
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.aurora-blob--a {
+  top: -260px;
+  right: -120px;
+  width: 720px;
+  height: 520px;
+  background: radial-gradient(closest-side, rgba(52, 211, 153, 0.45), transparent);
+  animation: aurora-drift 18s ease-in-out infinite alternate;
+}
+.aurora-blob--b {
+  top: -120px;
+  right: 180px;
+  width: 520px;
+  height: 420px;
+  background: radial-gradient(closest-side, rgba(56, 189, 248, 0.35), transparent);
+  animation: aurora-drift 22s ease-in-out infinite alternate-reverse;
+}
+.aurora-blob--c {
+  top: 80px;
+  right: -60px;
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(closest-side, rgba(99, 102, 241, 0.3), transparent);
+  animation: aurora-drift 26s ease-in-out infinite alternate;
+}
+@keyframes aurora-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-80px, 60px, 0) scale(1.12); }
+}
+
+/* Keyboard-key buttons */
+.keycap {
+  position: relative;
+  background: #121418;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    3px 4px 0 0 #2a2e36,
+    3px 4px 0 1px rgba(255, 255, 255, 0.06),
+    0 10px 24px -6px rgba(0, 0, 0, 0.6);
+  transition: transform 120ms ease, box-shadow 120ms ease, color 150ms ease;
+}
+.keycap:hover {
+  transform: translate(1px, 1px);
+  box-shadow:
+    2px 3px 0 0 #2a2e36,
+    2px 3px 0 1px rgba(255, 255, 255, 0.06),
+    0 8px 20px -6px rgba(0, 0, 0, 0.6);
+}
+.keycap:active {
+  transform: translate(3px, 4px);
+  box-shadow: 0 0 0 0 #2a2e36, 0 4px 10px -4px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob { animation: none; }
 }
 
 /* Lenis smooth-scroll hooks */

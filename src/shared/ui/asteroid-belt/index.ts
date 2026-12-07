@@ -1,1 +1,0 @@
-export { AsteroidBelt } from "./AsteroidBelt";

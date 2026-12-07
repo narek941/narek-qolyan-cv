@@ -1,37 +1,40 @@
-import type { Metadata } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Noto_Sans_Armenian, Onest } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/features/language-switcher/LanguageContext";
 import { SmoothScrollProvider } from "@/shared/lib/smooth-scroll";
 
-const inter = Inter({
+const sans = Onest({
   subsets: ["latin", "cyrillic"],
-  variable: "--font-inter",
+  variable: "--font-sans",
   display: "swap",
 });
 
-const display = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["400", "500", "600", "700"],
+const armenian = Noto_Sans_Armenian({
+  subsets: ["armenian"],
+  variable: "--font-armenian",
   display: "swap",
 });
 
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
-  weight: ["400", "500", "700"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Narek Kolyan - Portfolio",
+  title: "Narek Kolyan · Senior Frontend Engineer",
   description:
-    "Portfolio website showcasing projects, CV, and interactive game",
+    "Senior frontend engineer in Yerevan building web and mobile products with React, React Native and TypeScript.",
   icons: {
     icon: "/logo.png",
     apple: "/logo.png",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#09090b",
 };
 
 export default function RootLayout({
@@ -42,7 +45,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`overflow-x-hidden ${inter.variable} ${display.variable} ${mono.variable}`}
+      className={`dark ${sans.variable} ${armenian.variable} ${mono.variable}`}
     >
       <body className="overflow-x-hidden font-sans">
         <SmoothScrollProvider>

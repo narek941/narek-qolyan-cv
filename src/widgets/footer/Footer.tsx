@@ -1,99 +1,107 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { Github, Linkedin, Mail } from "lucide-react";
 
 import { cvData } from "@/entities/cv/cv.const";
+import { exportCvPdf } from "@/features/pdf-export/PDFExport";
 import { useLanguage } from "@/features/language-switcher/LanguageContext";
-import { BrandLogo } from "@/shared/ui/brand-logo";
-import { RadialSocials } from "@/shared/ui/radial-socials";
+import { useSmoothScroll } from "@/shared/lib/smooth-scroll";
+import { MediumIcon } from "@/shared/ui/tech-icons/MediumIcon";
 
-/** d3 + topojson load lazily, only when the footer scrolls into view. */
-const GlobeWireframe = dynamic(
-  () => import("@/shared/ui/globe-wireframe/GlobeWireframe"),
-  { ssr: false }
-);
+const SOURCE_URL = "https://github.com/narek941/narek-qolyan-cv";
+
+const linkClass = "text-sm text-slate-400 transition-colors hover:text-white";
 
 export const Footer = () => {
   const { t } = useLanguage();
+  const { scrollToId } = useSmoothScroll();
+  const { personalInfo } = cvData;
+
+  const socials = [
+    { label: "GitHub", href: personalInfo.github, Icon: Github },
+    { label: "LinkedIn", href: personalInfo.linkedin, Icon: Linkedin },
+    { label: "Medium", href: personalInfo.medium, Icon: MediumIcon },
+    { label: t("home.email"), href: `mailto:${personalInfo.email}`, Icon: Mail },
+  ];
+
+  const columns = [
+    {
+      title: t("home.footerMe"),
+      items: [
+        { label: t("home.navExperience"), onClick: () => scrollToId("experience") },
+        { label: t("home.navProjects"), onClick: () => scrollToId("projects") },
+        { label: t("home.downloadCv"), onClick: () => void exportCvPdf() },
+      ],
+    },
+    {
+      title: t("home.footerSite"),
+      items: [{ label: t("home.sourceCode"), href: SOURCE_URL }],
+    },
+    {
+      title: t("home.footerElsewhere"),
+      items: [
+        { label: "LinkedIn", href: personalInfo.linkedin },
+        { label: "Medium", href: personalInfo.medium },
+      ],
+    },
+  ];
 
   return (
-    <footer
-      className="relative overflow-hidden border-t border-white/5 bg-black px-4 py-12 text-white sm:px-6 sm:py-14 lg:px-8"
-    >
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="mb-10 grid gap-8 md:grid-cols-4 md:gap-10">
-          <div className="md:col-span-2">
-            <BrandLogo className="h-16 w-auto mb-6" />
-            <p className="text-white/40 text-lg leading-relaxed max-w-sm mb-8">{t("footer.description")}</p>
-            {/* Wireframe Earth — remote from anywhere (ScrollX UI globe) */}
-            <div className="max-w-[220px] text-indigo-300/70">
-              <GlobeWireframe
-                className="aspect-square w-full"
-                autoRotate
-                autoRotateSpeed={0.4}
-                strokeColor="currentColor"
-                graticuleOpacity={0.15}
-                enableInteraction
-              />
-            </div>
+    <footer className="relative border-t border-white/[0.08] pb-32 pt-16">
+      <div className="mx-auto grid max-w-[1104px] gap-12 px-6 md:grid-cols-2">
+        <div className="flex flex-col justify-between gap-8">
+          <div>
+            <p className="font-display text-lg font-medium text-white">
+              Նարեկ Քոլյան <span className="mx-1 text-slate-500">•</span> Narek
+            </p>
+            <p className="mt-2 max-w-sm text-sm text-slate-400">{t("home.footerTagline")}</p>
           </div>
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-white/20 mb-8">{t("footer.quickLinks")}</h4>
-            <ul className="space-y-4">
-              {["home", "cv", "skills", "projects", "game"].map((item) => (
-                <li key={item}>
-                  <a href={`#${item}`} className="text-white/50 hover:text-white transition-colors text-sm font-medium">
-                    {t(`nav.${item}`)}
+            <ul className="flex gap-2">
+              {socials.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target={href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-white"
+                  >
+                    <Icon className="h-[18px] w-[18px]" />
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-white/20 mb-4">{t("footer.connect")}</h4>
-            {/* Social satellites in orbit (ScrollX UI radial-socials) */}
-            <RadialSocials
-              className="mx-auto"
-              orbits={[
-                {
-                  radiusPx: 64,
-                  durationSeconds: 28,
-                  items: [
-                    {
-                      icon: <Github className="h-4 w-4" />,
-                      href: cvData.personalInfo.github,
-                      label: "GitHub",
-                    },
-                    {
-                      icon: <Linkedin className="h-4 w-4" />,
-                      href: cvData.personalInfo.linkedin,
-                      label: "LinkedIn",
-                    },
-                    {
-                      icon: <Mail className="h-4 w-4" />,
-                      href: `mailto:${cvData.personalInfo.email}`,
-                      label: "Email",
-                    },
-                  ],
-                },
-              ]}
-            >
-              <BrandLogo className="h-6 w-auto opacity-80" />
-            </RadialSocials>
+            <p className="mt-4 text-xs text-slate-500">
+              © {new Date().getFullYear()} {personalInfo.name}. {t("footer.rights")}.
+            </p>
           </div>
         </div>
-        <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-white/20 text-xs font-medium tracking-widest uppercase">
-            &copy; {new Date().getFullYear()} Narek Kolyan. {t("footer.rights")}.
-          </p>
-          <div className="flex gap-6">
-            <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/40 hover:text-white/80 transition-all">
-              <BrandLogo className="h-6 w-auto" />
-            </div>
+
+        <div className="flex flex-col gap-10">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+            {columns.map((column) => (
+              <div key={column.title}>
+                <p className="text-sm font-medium text-white">{column.title}</p>
+                <ul className="mt-4 space-y-2.5">
+                  {column.items.map((item) => (
+                    <li key={item.label}>
+                      {"href" in item ? (
+                        <a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                          {item.label}
+                        </a>
+                      ) : (
+                        <button type="button" onClick={item.onClick} className={linkClass}>
+                          {item.label}
+                        </button>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
+          <p className="text-xs text-slate-500">{t("home.builtWith")}</p>
         </div>
       </div>
     </footer>

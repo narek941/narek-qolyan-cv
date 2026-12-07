@@ -1,1 +1,0 @@
-export { CursorHighlight } from "./CursorHighlight";
