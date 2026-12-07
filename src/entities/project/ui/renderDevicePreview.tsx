@@ -14,8 +14,8 @@ import {
   StorefrontPreview,
   StrikeArtPreview,
   WebViewAppPreview,
-} from "./ui/device-previews";
-import type { DevicePreviewId } from "./showcase.const";
+} from "./device-previews";
+import type { DevicePreviewId } from "./types";
 
 const PREVIEW_COMPONENTS: Record<DevicePreviewId, () => ReactNode> = {
   accountant: () => <AccountantPreview />,

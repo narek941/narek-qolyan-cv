@@ -1,62 +1,41 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { ArrowUpRight, Github } from "lucide-react";
+import { useEffect, useState } from "react";
 
-import { cvData } from "@/entities/cv/cv.const";
+import { SOCIAL_LINKS, getExternalLinkProps } from "@/entities/cv/socials.const";
 import { useLanguage } from "@/features/language-switcher/LanguageContext";
 import { cn } from "@/shared/lib/cn";
 import { BentoCard, BentoLabel } from "@/shared/ui/bento-card";
 
-const GITHUB_USERNAME = "narek941";
-const WEEKS_SHOWN = 22;
-const DAYS_SHOWN = WEEKS_SHOWN * 7;
+import {
+  CONTRIBUTION_LEVEL_CLASS_NAMES,
+  CONTRIBUTION_WEEKS,
+  DAYS_PER_WEEK,
+  GITHUB_CONTRIBUTIONS_URL,
+} from "../const";
+import { EMPTY_CONTRIBUTION_DAYS, toCalendarWeeks } from "../lib";
+import type { BentoTileProps, ContributionDay, ContributionsResponse } from "../types";
 
-interface ContributionDay {
-  date: string;
-  count: number;
-  level: 0 | 1 | 2 | 3 | 4;
-}
-
-interface ContributionsResponse {
-  total: { lastYear?: number };
-  contributions: ContributionDay[];
-}
-
-const LEVEL_CLASS: Record<ContributionDay["level"], string> = {
-  0: "bg-white/[0.05]",
-  1: "bg-emerald-900/80",
-  2: "bg-emerald-700/80",
-  3: "bg-emerald-500/80",
-  4: "bg-emerald-300",
-};
-
-const EMPTY_DAYS: ContributionDay[] = Array.from({ length: DAYS_SHOWN }, (_, index) => ({
-  date: `empty-${index}`,
-  count: 0,
-  level: 0,
-}));
-
-export const GithubActivityCard = ({ className }: { className?: string }) => {
-  const { t } = useLanguage();
-  const [days, setDays] = useState<ContributionDay[]>(EMPTY_DAYS);
+export const GithubActivityCard = ({ className }: BentoTileProps) => {
+  const { t, locale } = useLanguage();
+  const [days, setDays] = useState<ContributionDay[]>(EMPTY_CONTRIBUTION_DAYS);
   const [total, setTotal] = useState<number | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`, {
-      signal: controller.signal,
-    })
+
+    fetch(GITHUB_CONTRIBUTIONS_URL, { signal: controller.signal })
       .then((response) => (response.ok ? response.json() : Promise.reject(response.status)))
       .then((data: ContributionsResponse) => {
         const today = new Date().toISOString().slice(0, 10);
-        const past = data.contributions.filter((day) => day.date <= today);
-        setDays(past.slice(-DAYS_SHOWN));
+        setDays(toCalendarWeeks(data.contributions, today));
         setTotal(data.total.lastYear ?? null);
       })
       .catch(() => {
         // Keep the empty grid; the card still links to the profile.
       });
+
     return () => controller.abort();
   }, []);
 
@@ -66,28 +45,32 @@ export const GithubActivityCard = ({ className }: { className?: string }) => {
         <BentoLabel icon={Github}>{t("home.githubActivity")}</BentoLabel>
         {total !== null && (
           <p className="text-xs text-slate-300">
-            {t("home.contributions").replace("{count}", total.toLocaleString())}
+            {t("home.contributions").replace("{count}", total.toLocaleString(locale))}
           </p>
         )}
       </div>
 
       <div
-        className="grid flex-1 grid-flow-col grid-rows-7 gap-[3px] sm:gap-1"
         aria-hidden
+        className="grid min-w-0 flex-1 content-center gap-[2px] sm:gap-[3px]"
+        style={{
+          gridTemplateColumns: `repeat(${CONTRIBUTION_WEEKS}, minmax(0, 1fr))`,
+          gridTemplateRows: `repeat(${DAYS_PER_WEEK}, auto)`,
+          gridAutoFlow: "column",
+        }}
       >
         {days.map((day) => (
           <span
             key={day.date}
             title={day.count ? `${day.count} · ${day.date}` : undefined}
-            className={cn("aspect-square w-full rounded-[3px]", LEVEL_CLASS[day.level])}
+            className={cn("aspect-square w-full rounded-[2px]", CONTRIBUTION_LEVEL_CLASS_NAMES[day.level])}
           />
         ))}
       </div>
 
       <a
-        href={cvData.personalInfo.github}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={SOCIAL_LINKS.github.href}
+        {...getExternalLinkProps()}
         className="group inline-flex w-fit items-center gap-1 text-xs text-slate-400 transition-colors hover:text-emerald-300"
       >
         {t("home.githubFallback")}

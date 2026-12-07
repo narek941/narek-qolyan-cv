@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Noto_Sans_Armenian, Onest } from "next/font/google";
-import "./globals.css";
+
 import { LanguageProvider } from "@/features/language-switcher/LanguageContext";
 import { SmoothScrollProvider } from "@/shared/lib/smooth-scroll";
+
+import "./globals.css";
 
 const sans = Onest({
   subsets: ["latin", "cyrillic"],

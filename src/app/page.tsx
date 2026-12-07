@@ -2,7 +2,7 @@
 
 import { MotionConfig } from "framer-motion";
 
-import { PDFExportContent } from "@/features/pdf-export/PDFExportContent";
+import { PDFExportContent } from "@/features/pdf-export";
 import { Bento } from "@/widgets/bento";
 import { Dock } from "@/widgets/dock";
 import { ExperienceSection } from "@/widgets/experience-section";

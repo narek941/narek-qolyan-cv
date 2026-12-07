@@ -1,13 +1,4 @@
-import type { LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
-
-interface SectionHeaderProps {
-  icon: LucideIcon;
-  label: string;
-  title: string;
-  description?: string;
-  action?: ReactNode;
-}
+import type { SectionHeaderProps } from "./types";
 
 /** Pill label, large title and supporting copy, with an optional action on the right. */
 export const SectionHeader = ({
