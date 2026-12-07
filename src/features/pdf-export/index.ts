@@ -1,3 +1,4 @@
+export { buildCvPdfContent } from "./lib/buildCvPdfContent";
 export { exportCvPdf } from "./PDFExport";
-export { PDFExportContent } from "./PDFExportContent";
+export type { CvPdfContent } from "./types";
 export { useCvPdfExport } from "./useCvPdfExport";
