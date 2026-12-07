@@ -46,8 +46,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={`dark ${sans.variable} ${armenian.variable} ${mono.variable}`}
+      suppressHydrationWarning
     >
-      <body className="overflow-x-hidden font-sans">
+      <body className="overflow-x-hidden font-sans" suppressHydrationWarning>
         <SmoothScrollProvider>
           <LanguageProvider>{children}</LanguageProvider>
         </SmoothScrollProvider>
