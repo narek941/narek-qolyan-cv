@@ -1,11 +1,23 @@
-/** Max technology badges shown on project cards before a "+N" overflow pill. */
-export const PROJECT_CARD_MAX_VISIBLE_TECHNOLOGIES = 4;
+import { projects } from "@/entities/project/projects.const";
+import type { Project } from "@/entities/project/projects.types";
 
-export const PROJECT_DEVICE_CARD_ANIMATION = {
-  initial: { opacity: 0, y: 40 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.15 },
-  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
-} as const;
+import { SHOWCASE_ENTRIES } from "./showcase.const";
+import type { ProjectCardData } from "./types";
 
-export const PROJECT_FLIP_CARD_MIN_HEIGHT_CLASS_NAME = "min-h-[360px]";
+export const INITIAL_VISIBLE_PROJECTS = 4;
+
+export const PROJECT_TYPE_KEYS: Record<Project["type"], string> = {
+  web: "home.typeWeb",
+  mobile: "home.typeMobile",
+  cli: "home.typeCli",
+  library: "home.typeLibrary",
+};
+
+/** One card per project: the first showcase entry wins. */
+export const PROJECT_CARDS = SHOWCASE_ENTRIES.reduce<ProjectCardData[]>((cards, entry) => {
+  const project = projects.find((item) => item.id === entry.projectId);
+  if (project && !cards.some((card) => card.project.id === project.id)) {
+    cards.push({ entry, project });
+  }
+  return cards;
+}, []);

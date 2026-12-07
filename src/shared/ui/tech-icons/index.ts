@@ -1,1 +1,1 @@
-export * from "./TechnologyIcons";
+export { MediumIcon } from "./MediumIcon";

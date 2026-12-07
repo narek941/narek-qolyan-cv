@@ -7,33 +7,6 @@
     "game": "Game",
     "changeLanguage": "Change language"
   },
-  "chapters": {
-    "liftoff": {
-      "label": "Liftoff",
-      "title": "Begin the journey",
-      "subtitle": "A senior frontend engineer floating between web and mobile worlds."
-    },
-    "origin": {
-      "label": "Origin",
-      "title": "Where it started",
-      "subtitle": "Six years of orbits — companies, missions, milestones that shaped the path."
-    },
-    "craft": {
-      "label": "Craft",
-      "title": "Tools of the trade",
-      "subtitle": "The constellation of languages, frameworks and tools I navigate by."
-    },
-    "worlds": {
-      "label": "Worlds",
-      "title": "Worlds I've built",
-      "subtitle": "Production planets, side experiments, and open-source moons."
-    },
-    "play": {
-      "label": "Play",
-      "title": "Take a break",
-      "subtitle": "Every long journey needs a pit stop. Try a quick game."
-    }
-  },
   "hero": {
     "title": "Hi, I'm",
     "subtitle": "Building modern web & mobile applications",
@@ -79,13 +52,19 @@
       "work1": "Developed complex React and React Native applications for analytics platforms, e-commerce, and enterprise dashboards",
       "work2": "Designed modular frontend architecture and GraphQL-based data layers improving maintainability and API efficiency",
       "work3": "Built headless Shopify storefronts, custom checkout flows, and cross-platform mobile apps with modern state management",
-      "work4": "Collaborated with international teams to deliver scalable web and mobile solutions for US and EU clients"
+      "work4": "Collaborated with international teams to deliver scalable web and mobile solutions for US and EU clients",
+      "position": "Senior Frontend Engineer",
+      "period": "Oct 2021 – Present",
+      "location": "Yerevan, Armenia"
     },
     "opta": {
       "description": "World leader in sports AI. With 7.2 petabytes of proprietary sports data and 8 foundation sports AI models, empowering the world's top sports broadcasters, media, apps, leagues, federations, bookmakers and teams.",
       "work1": "Managed and validated large-scale sports datasets across multiple leagues with 100% accuracy and strict deadlines",
       "work2": "Coordinated with global data teams to deliver real-time statistics to broadcasters and media partners",
-      "work3": "Applied deep domain knowledge in sports data to build accurate filtering and statistics-heavy UIs"
+      "work3": "Applied deep domain knowledge in sports data to build accurate filtering and statistics-heavy UIs",
+      "position": "Data Researcher / Editor",
+      "period": "Nov 2016 – Mar 2025",
+      "location": "Yerevan / Remote"
     },
     "additionalInfo1": "Available for full-time remote or relocation",
     "additionalInfo2": "Passionate about clean code, performance, and beautiful UI/UX",
@@ -252,21 +231,65 @@
       "feature6": "Per-user Postgres state indexed by Telegram chat ID"
     }
   },
-  "game": {
-    "title": "Memory Game",
-    "subtitle": "Match all pairs of cards to win! Test your memory skills.",
-    "moves": "Moves",
-    "status": "Status",
-    "playing": "Playing",
-    "won": "Won",
-    "newGame": "New Game",
-    "congratulations": "Congratulations! You won in {moves} moves!",
-    "instructions": "Click on cards to flip them. Match pairs to win!"
-  },
   "footer": {
     "quickLinks": "Quick Links",
     "connect": "Connect",
     "rights": "All rights reserved",
     "description": "Full Stack Developer passionate about building modern applications."
+  },
+  "home": {
+    "available": "Open to remote roles",
+    "greeting": "Hi, I'm Narek.",
+    "role": "A senior frontend engineer.",
+    "intro": "I build fast, maintainable web and mobile products with React, React Native and TypeScript, from headless storefronts to apps that talk to Bluetooth devices.",
+    "explore": "Explore more",
+    "downloadCv": "Download CV",
+    "downloadCvHint": "One-page PDF résumé",
+    "email": "Email",
+    "location": "Location",
+    "localTime": "Local time",
+    "featured": "Featured work",
+    "discoverProjects": "Discover more projects",
+    "yearsLabel": "Experience",
+    "years": "years",
+    "yearsCaption": "Shipping React and React Native to production",
+    "languagesTitle": "Languages",
+    "langArmenian": "Armenian",
+    "langRussian": "Russian",
+    "langEnglish": "English",
+    "levelNative": "Native",
+    "githubActivity": "GitHub activity",
+    "contributions": "{count} contributions in the last year",
+    "githubFallback": "See what I'm working on",
+    "techStack": "Tech stack",
+    "techTitle": "Tools I reach for",
+    "techText": "Mostly React and TypeScript across web and mobile, with Node.js and GraphQL behind them.",
+    "experienceLabel": "Experience",
+    "experienceTitle": "Where I've been building",
+    "highlights": "Highlights",
+    "toolbox": "Toolbox",
+    "education": "Education",
+    "projectsLabel": "Projects",
+    "projectsTitle": "Things I've shipped",
+    "viewAll": "View all projects",
+    "showFewer": "Show fewer",
+    "readMore": "Read more",
+    "readLess": "Show less",
+    "typeWeb": "Web app",
+    "typeMobile": "Mobile app",
+    "typeCli": "Tool",
+    "typeLibrary": "Library",
+    "navHome": "Hi",
+    "navAbout": "About",
+    "navExperience": "Experience",
+    "navProjects": "Projects",
+    "footerTagline": "Senior frontend engineer building for web and mobile.",
+    "footerMe": "Me",
+    "footerSite": "This site",
+    "footerElsewhere": "Elsewhere",
+    "sourceCode": "Source code",
+    "builtWith": "Built with Next.js and Tailwind CSS",
+    "city": "Yerevan, Armenia",
+    "preparingCv": "Preparing PDF…"
   }
 }

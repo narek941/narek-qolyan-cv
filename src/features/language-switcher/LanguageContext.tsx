@@ -32,6 +32,10 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [messages, setMessages] = useState<Messages>(enMessages);
 
   useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  useEffect(() => {
     if (locale === "en") {
       setMessages(enMessages);
       return;

@@ -5,7 +5,7 @@ export const cvData = {
     email: "nqolyan@gmail.com",
     phone: "+37455818286",
     location: "Yerevan, Armenia",
-    github: "https://github.com/",
+    github: "https://github.com/narek941",
     medium: "https://medium.com/p/74e827e47a02?postPublishedType=initial",
     linkedin: "https://linkedin.com/in/narek-qolyan-4a92b611b",
     bio: "Senior Frontend Engineer with 6+ years of experience building scalable web and mobile applications. Focused on React, TypeScript, architecture, and performance. Open to remote opportunities.",
@@ -77,6 +77,8 @@ export const cvData = {
       companyDescription:
         "Outsource-based software company specializing in web and mobile-based work management, project management, and custom digital solutions.",
       companyUrl: "https://shelllogix.com/",
+      i18nKey: "cv.shelllogix",
+      tags: ["React", "React Native", "TypeScript", "GraphQL", "Shopify"],
       position: "Senior Frontend Engineer",
       period: "Oct 2021 – Present",
       location: "Yerevan, Armenia",
@@ -92,6 +94,8 @@ export const cvData = {
       companyDescription:
         "World leader in sports AI. With 7.2 petabytes of proprietary sports data and 8 foundation sports AI models, empowering the world's top sports broadcasters, media, apps, leagues, federations, bookmakers and teams.",
       companyUrl: "https://www.statsperform.com/",
+      i18nKey: "cv.opta",
+      tags: ["Sports data", "Data quality", "Real-time stats"],
       position: "Data Researcher / Editor",
       period: "Nov 2016 – Mar 2025",
       location: "Yerevan / Remote",
