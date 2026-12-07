@@ -2,7 +2,6 @@
 
 import { MotionConfig } from "framer-motion";
 
-import { PDFExportContent } from "@/features/pdf-export";
 import { Bento } from "@/widgets/bento";
 import { Dock } from "@/widgets/dock";
 import { ExperienceSection } from "@/widgets/experience-section";
@@ -28,11 +27,6 @@ export default function Home() {
 
       <Footer />
       <Dock />
-
-      {/* Source for the "Download CV" PDF */}
-      <div className="hidden">
-        <PDFExportContent />
-      </div>
     </MotionConfig>
   );
 }

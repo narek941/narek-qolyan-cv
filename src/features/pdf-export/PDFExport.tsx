@@ -1,25 +1,38 @@
 "use client";
 
-import { PDF_EXPORT_OPTIONS, PDF_EXPORT_SELECTOR } from "./const";
+import { PDF_FILE_NAME } from "./const";
+import type { ExportCvPdfOptions } from "./types";
 
 let pendingExport: Promise<void> | null = null;
 
-const renderPdf = async () => {
-  const element = document.querySelector<HTMLElement>(PDF_EXPORT_SELECTOR);
-  if (!element) {
-    throw new Error("PDF export source is not mounted");
-  }
-
-  const html2pdf = (await import("html2pdf.js")).default;
-  await html2pdf().set(PDF_EXPORT_OPTIONS).from(element).save();
+const downloadBlob = (blob: Blob, fileName: string) => {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = fileName;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  // Give the browser a moment to start the download before revoking.
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
-/**
- * Renders the hidden `.pdf-export-content` résumé (see PDFExportContent)
- * to an A4 PDF and downloads it. Concurrent calls share one export.
- */
-export const exportCvPdf = () => {
-  pendingExport ??= renderPdf().finally(() => {
+const renderPdf = async ({ content, fontsBaseUrl }: ExportCvPdfOptions) => {
+  // react-pdf is large; load it only when someone downloads the CV.
+  const [{ pdf }, { CvDocument }, { registerPdfFonts }] = await Promise.all([
+    import("@react-pdf/renderer"),
+    import("./ui/CvDocument"),
+    import("./lib/registerPdfFonts"),
+  ]);
+
+  registerPdfFonts(fontsBaseUrl);
+  const blob = await pdf(<CvDocument content={content} />).toBlob();
+  downloadBlob(blob, PDF_FILE_NAME);
+};
+
+/** Builds the text-based CV PDF and downloads it. Concurrent calls share one export. */
+export const exportCvPdf = (options: ExportCvPdfOptions) => {
+  pendingExport ??= renderPdf(options).finally(() => {
     pendingExport = null;
   });
   return pendingExport;
